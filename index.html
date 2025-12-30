@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+<!-- Add to sidebar -->
+<li onclick="uploadAudioFile()" class="upload-btn">
+    <i class="fas fa-upload"></i>
+    <span>Upload Music</span>
+</li>
+
+<!-- Add to main content -->
+<div class="upload-section" style="margin: 20px 0; text-align: center;">
+    <button onclick="uploadAudioFile()" class="upload-music-btn">
+        <i class="fas fa-music"></i> Add Your Music
+    </button>
+    <p style="color: #b3b3b3; font-size: 12px; margin-top: 10px;">
+        Place MP3 files in: <code>static/audio/</code> folder<br>
+        Best format: <code>Artist - Song Title.mp3</code>
+    </p>
+</div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <div class="top-nav">
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="window.history.back()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="nav-btn" onclick="window.history.forward()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search for songs, artists, or playlists" 
+                           onkeyup="debounceSearch()">
+                </div>
+                <div class="user-menu">
+                    <span id="username">Guest</span>
+                    <div class="dropdown">
+                        <i class="fas fa-user-circle"></i>
+                        <div class="dropdown-content">
+                            <a href="#" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div id="home-content">
+                    <h1>Good evening</h1>
+                    <div class="recent-playlists" id="recent-playlists"></div>
+                    
+                    <h2>Made For You</h2>
+                    <div class="song-grid" id="made-for-you"></div>
+                    
+                    <h2>Popular Songs</h2>
+                    <div class="song-grid" id="popular-songs"></div>
+                </div>
+                
+                <div id="search-content" style="display: none;">
+                    <h1>Search</h1>
+                    <div class="search-results">
+                        <div id="search-songs"></div>
+                        <div id="search-playlists"></div>
+                    </div>
+                </div>
+                
+                <div id="library-content" style="display: none;">
+                    <h1>Your Library</h1>
+                    <div id="library-songs"></div>
+                </div>
+                
+                <div id="playlist-content" style="display: none;">
+                    <div id="playlist-details"></div>
+                </div>
+            </div>
+
+            <!-- Music Player -->
+            <div class="music-player">
+                <div class="player-info">
+                    <img id="now-playing-img" src="" alt="">
+                    <div>
+                        <div id="now-playing-title">No song selected</div>
+                        <div id="now-playing-artist">-</div>
+                    </div>
+                    <button onclick="toggleLike()"><i class="far fa-heart" id="like-btn"></i></button>
+                </div>
+                
+                <div class="player-controls">
+                    <button onclick="previousSong()"><i class="fas fa-step-backward"></i></button>
+                    <button onclick="togglePlay()" id="play-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button onclick="nextSong()"><i class="fas fa-step-forward"></i></button>
+                </div>
+                
+                <div class="player-progress">
+                    <span id="current-time">0:00</span>
+                    <input type="range" id="progress-bar" min="0" max="100" value="0" 
+                           oninput="seekAudio(this.value)">
+                    <span id="total-time">0:00</span>
+                </div>
+                
+                <audio id="audio-player" ontimeupdate="updateProgress()" 
+                       onended="nextSong()"></audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <input type="text" id="login-username" placeholder="Username" value="demo">
+            <input type="password" id="login-password" placeholder="Password" value="demo123">
+            <button onclick="login()">Login</button>
+            <p>Don't have an account? <a href="#" onclick="showRegisterModal()">Register</a></p>
+        </div>
+    </div>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegisterModal()">&times;</span>
+            <h2>Register</h2>
+            <input type="text" id="register-username" placeholder="Username">
+            <input type="email" id="register-email" placeholder="Email">
+            <input type="password" id="register-password" placeholder="Password">
+            <button onclick="register()">Register</button>
+        </div>
+    </div>
+
+    <div id="create-playlist-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCreatePlaylistModal()">&times;</span>
+            <h2>Create New Playlist</h2>
+            <input type="text" id="playlist-name" placeholder="Playlist Name">
+            <textarea id="playlist-desc" placeholder="Description"></textarea>
+            <button onclick="createPlaylist()">Create</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
